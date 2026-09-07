@@ -1,0 +1,37 @@
+variant: hieronerec
+stage: rl
+data_root: artifacts/datasets/hieronerec
+model: outputs/hieronerec_sft/final_checkpoint
+output_dir: outputs/hieronerec_rl
+training:
+  groups_per_gpu: 2
+  gradient_accumulation: 16
+  num_beams: 16
+  guided_max: 9
+  raw_floor: 7
+  learning_rate: 5.0e-06
+  minimum_lr_ratio: 0.2
+  beta: 0.001
+  nll_weight: 0.1
+  rank_weight: 0.3
+  sibling_mix: 0.5
+  max_kl_mean: 0.2
+  max_kl_state: 5.0
+  max_kl_p99: 1.0
+  max_kl_state_rate: 0.001
+  kl_guard_patience: 3
+  warmup_ratio: 0.01
+  max_grad_norm: 1.0
+  epochs: 2
+  validations_per_epoch: 6
+  validation_batch_size: 6
+  validation_beams: 50
+  early_stop_patience: 4
+  meaningful_relative_gain: 0.0005
+  hr_regression_guard: 0.02
+  material_hr_regression: 0.05
+  max_walltime_hours: 22.0
+  seed: 42
+  log_every: 5
+  attention_backend: sdpa
+  gradient_checkpointing: true

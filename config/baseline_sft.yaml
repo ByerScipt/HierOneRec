@@ -1,0 +1,22 @@
+variant: baseline
+stage: sft
+data_root: artifacts/datasets/baseline
+model: Qwen/Qwen2.5-1.5B-Instruct
+output_dir: outputs/baseline_sft
+training:
+  batch_size: 256
+  micro_batch_size: 8
+  num_epochs: 6
+  learning_rate: 0.0003
+  cutoff_len: 512
+  max_steps: -1
+  warmup_steps: 0
+  warmup_ratio: 0.04
+  lr_scheduler_type: linear_with_min_lr
+  lr_min_ratio: 0.2
+  item_alignment_ratio: 0.100885297
+  eval_steps: 0.0277777778
+  save_total_limit: 1
+  save_only_model: true
+  save_root_model: false
+  seed: 42
