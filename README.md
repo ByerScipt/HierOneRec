@@ -140,3 +140,7 @@ Data, checkpoints, and predictions are written to `artifacts/` and `outputs/`
 - [Spend Search Where It Pays: Value-Guided Structured Sampling and Optimization for Generative Recommendation](https://arxiv.org/abs/2602.10699) (V-STAR) — sibling-relative optimization.
 - [Reinforced Preference Optimization for Recommendation](https://arxiv.org/abs/2510.12211) (ReRe) — recommendation-oriented RL.
 - [Faithful Evaluation of Semantic-ID Tokenizers for Generative Recommendation](https://arxiv.org/abs/2605.25330) — collision-corrected evaluation.
+
+<p align="center">
+  <img src="video/HierOneRec.gif" alt="HierOneRec demonstration">
+</p>
