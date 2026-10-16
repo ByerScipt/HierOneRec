@@ -14,6 +14,10 @@ training:
   num_generations: 16
   learning_rate: 1.0e-05
   beta: 0.001
+  # Intentionally mirrors the original MiniOneRec RL baseline: no intermediate
+  # checkpoints are saved, and the final model is the end-of-training state.
+  # HierOneRec RL uses validation-based best-checkpoint selection instead;
+  # this difference is documented in README.md under the RL results table.
   save_strategy: 'no'
   save_total_limit: 1
   attention_backend: sdpa

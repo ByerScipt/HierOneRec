@@ -14,7 +14,14 @@ training:
   warmup_ratio: 0.04
   lr_scheduler_type: linear_with_min_lr
   lr_min_ratio: 0.2
+  # Ratio of item-feature alignment samples to (next-SID + fusion) samples.
+  # Computed so that the full item catalog gets approximately 20 passes within
+  # one epoch: item_count * 20 / (len(next_sid) + len(fusion)) ≈ 0.1009.
+  # The exact value was derived from the actual catalog size at build time;
+  # see `training/baseline_sft.py` for the formula (shared with hieronerec).
   item_alignment_ratio: 0.100885297
+  # Fraction of an epoch between validation checkpoints: 1/36 ≈ 0.0278.
+  # With 6 epochs this gives 36 evaluation points total.
   eval_steps: 0.0277777778
   save_total_limit: 1
   save_only_model: true
