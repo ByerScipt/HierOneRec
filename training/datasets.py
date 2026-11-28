@@ -317,10 +317,8 @@ class SidItemFeatDataset(JSONBaseDataset):
     def generate_prompt(self, data_point):
         if data_point["task"] == "title2sid":
             prompt = f"Which item has the title: {data_point['input']}?"
-            data_point["output"]
         else:
             prompt = f'''What is the title of item "{data_point["input"]}"?'''
-            data_point["output"]
         return f"### User Input: \n{prompt}\n\n### Response:\n"
 
     def pre(self, idx):

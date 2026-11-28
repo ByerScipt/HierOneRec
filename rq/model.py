@@ -55,7 +55,11 @@ def activation_layer(activation_name="relu", emb_dim=None):
             activation = nn.LeakyReLU()
         elif activation_name.lower() == "none":
             activation = None
-    elif issubclass(activation_name, nn.Module):
+        else:
+            raise NotImplementedError(
+                "activation function {} is not implemented".format(activation_name)
+            )
+    elif isinstance(activation_name, type) and issubclass(activation_name, nn.Module):
         activation = activation_name()
     else:
         raise NotImplementedError(

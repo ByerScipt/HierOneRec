@@ -456,6 +456,7 @@ def rollout_groups(
             guide_depth_counts = largest_remainder_guidance(
                 raw_depths, budget, max_legal_depth
             )
+            guide_depth = max(guide_depth_counts, default=0)
             guided: list[Candidate] = []
             for current_depth, current_count in sorted(guide_depth_counts.items()):
                 forced = target_sid[:current_depth]
@@ -841,19 +842,18 @@ def evaluate_cce(
     batch_size: int,
     num_beams: int,
 ) -> dict[str, Any]:
-    sampler = DistributedSampler(
-        records,
-        num_replicas=accelerator.num_processes,
-        rank=accelerator.process_index,
-        shuffle=False,
-        drop_last=False,
+    shard_indices = range(
+        accelerator.process_index, len(records), accelerator.num_processes
     )
-    if len(records) % accelerator.num_processes:
-        raise ValueError("validation rows must divide evenly across processes")
+    shard = (
+        records.select(shard_indices)
+        if hasattr(records, "select")
+        else [records[index] for index in shard_indices]
+    )
     loader = DataLoader(
-        records,
+        shard,
         batch_size=batch_size,
-        sampler=sampler,
+        shuffle=False,
         collate_fn=lambda values: values,
         num_workers=0,
     )
@@ -1493,7 +1493,6 @@ def main() -> None:
                     pg_loss = global_pg_loss
                 kl_loss = (per_token_kl * action_mask).sum() / denominator
                 nll_loss = -(gt_logps * gt_mask).sum(dim=1).mean()
-                torch.zeros((), device=accelerator.device)
                 loss = pg_loss + args.beta * kl_loss + args.nll_weight * nll_loss
                 if not torch.isfinite(loss):
                     raise FloatingPointError(
@@ -1504,10 +1503,8 @@ def main() -> None:
                     grad_norm = accelerator.clip_grad_norm_(
                         model.parameters(), args.max_grad_norm
                     )
-                    torch.zeros((), device=accelerator.device)
                 else:
                     grad_norm = torch.tensor(float("nan"), device=accelerator.device)
-                    torch.tensor(float("nan"), device=accelerator.device)
                 optimizer.step()
                 if accelerator.sync_gradients:
                     scheduler.step()

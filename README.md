@@ -5,6 +5,14 @@ for short-video recommendation, built on [MiniOneRec](https://github.com/AkaliKo
 
 ## Method
 
+```mermaid
+flowchart LR
+  A["KuaiRec Interactions & Metadata"] --> B["Qwen3-Embedding-4B + RQ-Kmeans+ (Ordinal Tie-Breaking)"]
+  B --> C["SFT: Qwen2.5-1.5B + SID-Tier + Max-Idle Gap + Watch/Skip Feedback"]
+  C --> D["RL: Full-DASO Prefix-Guided Rollout + Sibling Relative Credit + Exact Trie KL"]
+  D --> E["Beam-50 Trie-Constrained Decoding & CCE Evaluation"]
+```
+
 - **Item indexing.** RQ-Kmeans+ produces hierarchical semantic IDs, using ordinal
   tie-breaking to disambiguate items sharing the same semantic-ID path.
 - **SFT.** Continuous SID-Tier features summarize long-term interests. Max-idle
@@ -55,6 +63,8 @@ Relative changes against matched SFT controls:
 | Baseline SFT+RL vs Baseline SFT | −1.16% | −0.19% |
 | HierOneRec SFT+RL vs HierOneRec SFT | +2.40% | +2.48% |
 
+> **Checkpoint selection protocol:** Following the upstream MiniOneRec RL recipe, Baseline SFT+RL disables intermediate checkpointing (`save_strategy: "no"`) and evaluates the end-of-training checkpoint. HierOneRec SFT+RL runs periodic Beam-50 validation (6 times per epoch) and selects the best validation checkpoint subject to HR regression guards.
+
 ### Ablation
 
 **HierOneRec SFT ablation** removes
@@ -95,7 +105,7 @@ user split and prepares both SFT datasets.
 
 ### Training
 
-The commands below use four GPUs. SFT keeps a global batch of 256;
+The commands below use four GPUs (tested on 4×A800 80GB). SFT keeps a global batch of 256;
 HierOneRec RL uses 128 prompt groups per optimizer update.
 
 ```bash

@@ -295,10 +295,20 @@ def train_baseline(argv=None):
         "--weight_decay", type=float, default=0.0, help="l2 regularization weight"
     )
     parser.add_argument("--dropout_prob", type=float, default=0.0, help="dropout ratio")
-    parser.add_argument("--bn", type=bool, default=False, help="use bn or not")
+    def _str2bool(value: str | bool) -> bool:
+        if isinstance(value, bool):
+            return value
+        lowered = value.strip().lower()
+        if lowered in {"true", "1", "yes", "y", "t"}:
+            return True
+        if lowered in {"false", "0", "no", "n", "f"}:
+            return False
+        raise argparse.ArgumentTypeError(f"Boolean value expected, got {value!r}")
+
+    parser.add_argument("--bn", type=_str2bool, default=False, help="use bn or not")
     parser.add_argument("--loss_type", type=str, default="mse", help="loss_type")
     parser.add_argument(
-        "--kmeans_init", type=bool, default=True, help="use kmeans_init or not"
+        "--kmeans_init", type=_str2bool, default=True, help="use kmeans_init or not"
     )
     parser.add_argument(
         "--kmeans_iters", type=int, default=100, help="max kmeans iters"
@@ -482,11 +492,21 @@ def train_hierarchical(argv=None):
     parser.add_argument("--lr_scheduler_type", type=str, default="constant")
     parser.add_argument("--warmup_epochs", type=int, default=50)
     parser.add_argument("--dropout_prob", type=float, default=0.0)
-    parser.add_argument("--bn", type=bool, default=False)
+    def _str2bool(value: str | bool) -> bool:
+        if isinstance(value, bool):
+            return value
+        lowered = value.strip().lower()
+        if lowered in {"true", "1", "yes", "y", "t"}:
+            return True
+        if lowered in {"false", "0", "no", "n", "f"}:
+            return False
+        raise argparse.ArgumentTypeError(f"Boolean value expected, got {value!r}")
+
+    parser.add_argument("--bn", type=_str2bool, default=False)
     parser.add_argument("--loss_type", type=str, default="mse")
     parser.add_argument("--sk_epsilons", type=float, nargs="+", default=[0.0, 0.0, 0.0])
     parser.add_argument("--sk_iters", type=int, default=50)
-    parser.add_argument("--kmeans_init", type=bool, default=False)
+    parser.add_argument("--kmeans_init", type=_str2bool, default=False)
     parser.add_argument("--kmeans_iters", type=int, default=100)
     args = parser.parse_args(argv)
     seed = 2024

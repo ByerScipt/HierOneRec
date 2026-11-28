@@ -1,4 +1,7 @@
 artifacts/
 outputs/
 __pycache__/
-job.md
+*.py[cod]
+.DS_Store
+.pytest_cache/
+.venv/

@@ -1073,7 +1073,7 @@ def feedback_main(argv=None) -> None:
     target_rns = np.concatenate(rn_parts)
     target_items = np.concatenate(item_parts)
     target_input_starts = np.concatenate(input_start_parts)
-    args.output_dir.mkdir(parents=True, exist_ok=False)
+    args.output_dir.mkdir(parents=True, exist_ok=True)
     feedback_path = args.output_dir / "feedback_token_ids.u8.npy"
     skip_path = args.output_dir / "skip_token_ids.u8.npy"
     lengths_path = args.output_dir / "feedback_history_lengths.u8.npy"
