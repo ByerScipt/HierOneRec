@@ -5,13 +5,9 @@ for short-video recommendation, built on [MiniOneRec](https://github.com/AkaliKo
 
 ## Method
 
-```mermaid
-flowchart LR
-  A["KuaiRec Interactions & Metadata"] --> B["Qwen3-Embedding-4B + RQ-Kmeans+ (Ordinal Tie-Breaking)"]
-  B --> C["SFT: Qwen2.5-1.5B + SID-Tier + Max-Idle Gap + Watch/Skip Feedback"]
-  C --> D["RL: Full-DASO Prefix-Guided Rollout + Sibling Relative Credit + Exact Trie KL"]
-  D --> E["Beam-50 Trie-Constrained Decoding & CCE Evaluation"]
-```
+<p align="center">
+  <img src="assets/architecture.svg" alt="HierOneRec Two-Stage Generative Recommendation Architecture" width="100%">
+</p>
 
 - **Item indexing.** RQ-Kmeans+ produces hierarchical semantic IDs, using ordinal
   tie-breaking to disambiguate items sharing the same semantic-ID path.
