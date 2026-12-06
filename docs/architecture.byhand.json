@@ -7,23 +7,73 @@
   "root": {
     "id": "root",
     "ranks": [
-      ["indexing"],
-      ["prompt_interleave", "sid_tier"],
-      ["tier_inject"],
-      ["qwen_lm"],
-      ["stage_sft", "stage_rl"],
-      ["infer_beam"]
+      [
+        "indexing"
+      ],
+      [
+        "prompt_interleave",
+        "sid_tier"
+      ],
+      [
+        "tier_inject"
+      ],
+      [
+        "qwen_lm"
+      ],
+      [
+        "stage_sft",
+        "stage_rl"
+      ],
+      [
+        "infer_beam"
+      ]
     ],
     "edges": [
-      { "from": "indexing", "to": "prompt_interleave", "kind": "data" },
-      { "from": "indexing", "to": "sid_tier", "kind": "data" },
-      { "from": "prompt_interleave", "to": "tier_inject", "kind": "data" },
-      { "from": "sid_tier", "to": "tier_inject", "kind": "data" },
-      { "from": "tier_inject", "to": "qwen_lm", "kind": "data" },
-      { "from": "qwen_lm", "to": "stage_sft", "kind": "data" },
-      { "from": "qwen_lm", "to": "stage_rl", "kind": "data" },
-      { "from": "stage_sft", "to": "infer_beam", "kind": "data" },
-      { "from": "stage_rl", "to": "infer_beam", "kind": "data" }
+      {
+        "from": "indexing",
+        "to": "prompt_interleave",
+        "kind": "data"
+      },
+      {
+        "from": "indexing",
+        "to": "sid_tier",
+        "kind": "data"
+      },
+      {
+        "from": "prompt_interleave",
+        "to": "tier_inject",
+        "kind": "data"
+      },
+      {
+        "from": "sid_tier",
+        "to": "tier_inject",
+        "kind": "data"
+      },
+      {
+        "from": "tier_inject",
+        "to": "qwen_lm",
+        "kind": "data"
+      },
+      {
+        "from": "qwen_lm",
+        "to": "stage_sft",
+        "kind": "data"
+      },
+      {
+        "from": "qwen_lm",
+        "to": "stage_rl",
+        "kind": "data"
+      },
+      {
+        "from": "stage_sft",
+        "to": "infer_beam",
+        "kind": "data"
+      },
+      {
+        "from": "stage_rl",
+        "to": "infer_beam",
+        "kind": "data"
+      }
     ]
   },
   "nodes": {
@@ -34,37 +84,67 @@
       "shape": "rect",
       "expandable": true,
       "defaultOpen": false,
-      "source": { "file": "hieronerec/data/index.py", "line": 240 },
+      "source": {
+        "file": "hieronerec/data/index.py",
+        "line": 240
+      },
       "ranks": [
-        ["qwen_emb"],
-        ["rq_quant"],
-        ["tie_break"]
+        [
+          "qwen_emb"
+        ],
+        [
+          "rq_quant"
+        ],
+        [
+          "tie_break"
+        ]
       ],
       "edges": [
-        { "from": "qwen_emb", "to": "rq_quant", "kind": "data" },
-        { "from": "rq_quant", "to": "tie_break", "kind": "data" }
-      ]
+        {
+          "from": "qwen_emb",
+          "to": "rq_quant",
+          "kind": "data"
+        },
+        {
+          "from": "rq_quant",
+          "to": "tie_break",
+          "kind": "data"
+        }
+      ],
+      "detail": "rq_kmeans_plus"
     },
     "qwen_emb": {
       "label": "Qwen3-Emb-4B",
       "params": "title + desc",
       "family": "embedding",
       "shape": "rect",
-      "source": { "file": "hieronerec/data/index.py", "line": 25 }
+      "source": {
+        "file": "hieronerec/data/index.py",
+        "line": 25
+      },
+      "detail": "rq_kmeans_plus"
     },
     "rq_quant": {
       "label": "Residual Quantizer",
       "params": "L1 · L2 · L3",
       "family": "conv",
       "shape": "rect",
-      "source": { "file": "hieronerec/rq/model.py", "line": 179 }
+      "source": {
+        "file": "hieronerec/rq/model.py",
+        "line": 179
+      },
+      "detail": "rq_kmeans_plus"
     },
     "tie_break": {
       "label": "Tie-Break",
       "params": "<a_i><b_j><c_k>",
       "family": "structure",
       "shape": "rect",
-      "source": { "file": "hieronerec/data/index.py", "line": 125 }
+      "source": {
+        "file": "hieronerec/data/index.py",
+        "line": 125
+      },
+      "detail": "rq_kmeans_plus"
     },
     "prompt_interleave": {
       "label": "Recent-50",
@@ -73,28 +153,48 @@
       "shape": "rect",
       "expandable": true,
       "defaultOpen": false,
-      "source": { "file": "hieronerec/training/model.py", "line": 159 },
+      "source": {
+        "file": "hieronerec/training/model.py",
+        "line": 159
+      },
       "ranks": [
-        ["ctx_tok"],
-        ["tok_emb"]
+        [
+          "ctx_tok"
+        ],
+        [
+          "tok_emb"
+        ]
       ],
       "edges": [
-        { "from": "ctx_tok", "to": "tok_emb", "kind": "data" }
-      ]
+        {
+          "from": "ctx_tok",
+          "to": "tok_emb",
+          "kind": "data"
+        }
+      ],
+      "detail": "context_interleave"
     },
     "ctx_tok": {
       "label": "Context Tokens",
       "params": "ChronoSID · watch",
       "family": "structure",
       "shape": "rect",
-      "source": { "file": "hieronerec/training/model.py", "line": 91 }
+      "source": {
+        "file": "hieronerec/training/model.py",
+        "line": 91
+      },
+      "detail": "context_interleave"
     },
     "tok_emb": {
       "label": "Token Emb",
       "params": "→ 1536",
       "family": "embedding",
       "shape": "rect",
-      "source": { "file": "hieronerec/training/model.py", "line": 247 }
+      "source": {
+        "file": "hieronerec/training/model.py",
+        "line": 247
+      },
+      "detail": "context_interleave"
     },
     "sid_tier": {
       "label": "SID-Tier",
@@ -103,57 +203,113 @@
       "shape": "rect",
       "expandable": true,
       "defaultOpen": false,
-      "source": { "file": "hieronerec/training/model.py", "line": 203 },
+      "source": {
+        "file": "hieronerec/training/model.py",
+        "line": 203
+      },
       "ranks": [
-        ["tier_ln"],
-        ["tier_gate", "tier_up"],
-        ["tier_mul"],
-        ["tier_down"]
+        [
+          "tier_ln"
+        ],
+        [
+          "tier_gate",
+          "tier_up"
+        ],
+        [
+          "tier_mul"
+        ],
+        [
+          "tier_down"
+        ]
       ],
       "edges": [
-        { "from": "tier_ln", "to": "tier_gate", "kind": "data" },
-        { "from": "tier_ln", "to": "tier_up", "kind": "data" },
-        { "from": "tier_gate", "to": "tier_mul", "kind": "data" },
-        { "from": "tier_up", "to": "tier_mul", "kind": "data" },
-        { "from": "tier_mul", "to": "tier_down", "kind": "data" }
-      ]
+        {
+          "from": "tier_ln",
+          "to": "tier_gate",
+          "kind": "data"
+        },
+        {
+          "from": "tier_ln",
+          "to": "tier_up",
+          "kind": "data"
+        },
+        {
+          "from": "tier_gate",
+          "to": "tier_mul",
+          "kind": "data"
+        },
+        {
+          "from": "tier_up",
+          "to": "tier_mul",
+          "kind": "data"
+        },
+        {
+          "from": "tier_mul",
+          "to": "tier_down",
+          "kind": "data"
+        }
+      ],
+      "detail": "sid_tier_swiglu"
     },
     "tier_ln": {
       "label": "LN",
       "family": "op",
       "shape": "circle",
-      "source": { "file": "hieronerec/training/model.py", "line": 208 }
+      "source": {
+        "file": "hieronerec/training/model.py",
+        "line": 208
+      },
+      "detail": "sid_tier_swiglu"
     },
     "tier_gate": {
       "label": "SiLU",
       "family": "activation",
       "shape": "plot-silu",
-      "source": { "file": "hieronerec/training/model.py", "line": 217 }
+      "source": {
+        "file": "hieronerec/training/model.py",
+        "line": 217
+      },
+      "detail": "sid_tier_swiglu"
     },
     "tier_up": {
       "label": "Up Linear",
       "family": "linear",
       "shape": "rect",
-      "source": { "file": "hieronerec/training/model.py", "line": 210 }
+      "source": {
+        "file": "hieronerec/training/model.py",
+        "line": 210
+      },
+      "detail": "sid_tier_swiglu"
     },
     "tier_mul": {
       "label": "×",
       "family": "op",
       "shape": "circle",
-      "source": { "file": "hieronerec/training/model.py", "line": 217 }
+      "source": {
+        "file": "hieronerec/training/model.py",
+        "line": 217
+      },
+      "detail": "sid_tier_swiglu"
     },
     "tier_down": {
       "label": "Down Linear",
       "params": "→ 1536",
       "family": "linear",
       "shape": "trapezoid-up",
-      "source": { "file": "hieronerec/training/model.py", "line": 218 }
+      "source": {
+        "file": "hieronerec/training/model.py",
+        "line": 218
+      },
+      "detail": "sid_tier_swiglu"
     },
     "tier_inject": {
       "label": "Inject",
       "family": "op",
       "shape": "circle",
-      "source": { "file": "hieronerec/training/model.py", "line": 241 }
+      "source": {
+        "file": "hieronerec/training/model.py",
+        "line": 241
+      }
     },
     "qwen_lm": {
       "label": "Qwen2.5-1.5B",
@@ -162,70 +318,150 @@
       "shape": "rect",
       "expandable": true,
       "defaultOpen": true,
-      "source": { "file": "hieronerec/training/model.py", "line": 221 },
+      "source": {
+        "file": "hieronerec/training/model.py",
+        "line": 221
+      },
       "ranks": [
-        ["q_rms1"],
-        ["q_gqa"],
-        ["q_add1"],
-        ["q_rms2"],
-        ["q_mlp"],
-        ["q_add2"],
-        ["q_head"]
+        [
+          "q_rms1"
+        ],
+        [
+          "q_gqa"
+        ],
+        [
+          "q_add1"
+        ],
+        [
+          "q_rms2"
+        ],
+        [
+          "q_mlp"
+        ],
+        [
+          "q_add2"
+        ],
+        [
+          "q_head"
+        ]
       ],
       "edges": [
-        { "from": "q_rms1", "to": "q_gqa", "kind": "data" },
-        { "from": "q_gqa", "to": "q_add1", "kind": "data" },
-        { "from": "q_rms1", "to": "q_add1", "kind": "skip", "side": "right" },
-        { "from": "q_add1", "to": "q_rms2", "kind": "data" },
-        { "from": "q_rms2", "to": "q_mlp", "kind": "data" },
-        { "from": "q_mlp", "to": "q_add2", "kind": "data" },
-        { "from": "q_add1", "to": "q_add2", "kind": "skip", "side": "left" },
-        { "from": "q_add2", "to": "q_head", "kind": "data" }
-      ]
+        {
+          "from": "q_rms1",
+          "to": "q_gqa",
+          "kind": "data"
+        },
+        {
+          "from": "q_gqa",
+          "to": "q_add1",
+          "kind": "data"
+        },
+        {
+          "from": "q_rms1",
+          "to": "q_add1",
+          "kind": "skip",
+          "side": "right"
+        },
+        {
+          "from": "q_add1",
+          "to": "q_rms2",
+          "kind": "data"
+        },
+        {
+          "from": "q_rms2",
+          "to": "q_mlp",
+          "kind": "data"
+        },
+        {
+          "from": "q_mlp",
+          "to": "q_add2",
+          "kind": "data"
+        },
+        {
+          "from": "q_add1",
+          "to": "q_add2",
+          "kind": "skip",
+          "side": "left"
+        },
+        {
+          "from": "q_add2",
+          "to": "q_head",
+          "kind": "data"
+        }
+      ],
+      "detail": "qwen_causal_lm"
     },
     "q_rms1": {
       "label": "RMS",
       "family": "op",
       "shape": "circle",
-      "source": { "file": "hieronerec/training/model.py", "line": 312 }
+      "source": {
+        "file": "hieronerec/training/model.py",
+        "line": 312
+      },
+      "detail": "qwen_causal_lm"
     },
     "q_gqa": {
       "label": "GQA + RoPE",
       "family": "attention",
       "shape": "rect",
-      "source": { "file": "hieronerec/training/model.py", "line": 312 }
+      "source": {
+        "file": "hieronerec/training/model.py",
+        "line": 312
+      },
+      "detail": "qwen_causal_lm"
     },
     "q_add1": {
       "label": "+",
       "family": "op",
       "shape": "circle",
-      "source": { "file": "hieronerec/training/model.py", "line": 312 }
+      "source": {
+        "file": "hieronerec/training/model.py",
+        "line": 312
+      },
+      "detail": "qwen_causal_lm"
     },
     "q_rms2": {
       "label": "RMS",
       "family": "op",
       "shape": "circle",
-      "source": { "file": "hieronerec/training/model.py", "line": 312 }
+      "source": {
+        "file": "hieronerec/training/model.py",
+        "line": 312
+      },
+      "detail": "qwen_causal_lm"
     },
     "q_mlp": {
       "label": "SwiGLU MLP",
       "params": "1536 → 8960",
       "family": "conv",
       "shape": "rect",
-      "source": { "file": "hieronerec/training/model.py", "line": 312 }
+      "source": {
+        "file": "hieronerec/training/model.py",
+        "line": 312
+      },
+      "detail": "qwen_causal_lm"
     },
     "q_add2": {
       "label": "+",
       "family": "op",
       "shape": "circle",
-      "source": { "file": "hieronerec/training/model.py", "line": 312 }
+      "source": {
+        "file": "hieronerec/training/model.py",
+        "line": 312
+      },
+      "detail": "qwen_causal_lm"
     },
     "q_head": {
       "label": "LM Head",
       "params": "1536 → V",
       "family": "output",
       "shape": "trapezoid-up",
-      "source": { "file": "hieronerec/training/model.py", "line": 312 }
+      "source": {
+        "file": "hieronerec/training/model.py",
+        "line": 312
+      },
+      "detail": "qwen_causal_lm"
     },
     "stage_sft": {
       "label": "SFT",
@@ -234,28 +470,48 @@
       "shape": "rect",
       "expandable": true,
       "defaultOpen": false,
-      "source": { "file": "hieronerec/training/hierarchical_sft.py", "line": 320 },
+      "source": {
+        "file": "hieronerec/training/hierarchical_sft.py",
+        "line": 320
+      },
       "ranks": [
-        ["sft_tasks"],
-        ["sft_ce"]
+        [
+          "sft_tasks"
+        ],
+        [
+          "sft_ce"
+        ]
       ],
       "edges": [
-        { "from": "sft_tasks", "to": "sft_ce", "kind": "data" }
-      ]
+        {
+          "from": "sft_tasks",
+          "to": "sft_ce",
+          "kind": "data"
+        }
+      ],
+      "detail": "sft_stage"
     },
     "sft_tasks": {
       "label": "Multi-Task",
       "params": "align 10.1%",
       "family": "structure",
       "shape": "rect",
-      "source": { "file": "hieronerec/config/hieronerec_sft.yaml", "line": 22 }
+      "source": {
+        "file": "hieronerec/config/hieronerec_sft.yaml",
+        "line": 22
+      },
+      "detail": "sft_stage"
     },
     "sft_ce": {
       "label": "CE Loss",
       "params": "+78% HR@10",
       "family": "activation",
       "shape": "rect",
-      "source": { "file": "hieronerec/training/hierarchical_sft.py", "line": 320 }
+      "source": {
+        "file": "hieronerec/training/hierarchical_sft.py",
+        "line": 320
+      },
+      "detail": "sft_stage"
     },
     "stage_rl": {
       "label": "Full-DASO RL",
@@ -264,107 +520,770 @@
       "shape": "rect",
       "expandable": true,
       "defaultOpen": true,
-      "source": { "file": "hieronerec/training/hierarchical_rl.py", "line": 401 },
+      "source": {
+        "file": "hieronerec/training/hierarchical_rl.py",
+        "line": 401
+      },
       "ranks": [
-        ["trie_proc"],
-        ["rollout"],
-        ["daso_rew"],
-        ["sib_adv"],
-        ["rl_loss"]
+        [
+          "trie_proc"
+        ],
+        [
+          "rollout"
+        ],
+        [
+          "daso_rew"
+        ],
+        [
+          "sib_adv"
+        ],
+        [
+          "rl_loss"
+        ]
       ],
       "edges": [
-        { "from": "trie_proc", "to": "rollout", "kind": "data" },
-        { "from": "rollout", "to": "daso_rew", "kind": "data" },
-        { "from": "daso_rew", "to": "sib_adv", "kind": "data" },
-        { "from": "sib_adv", "to": "rl_loss", "kind": "data" }
-      ]
+        {
+          "from": "trie_proc",
+          "to": "rollout",
+          "kind": "data"
+        },
+        {
+          "from": "rollout",
+          "to": "daso_rew",
+          "kind": "data"
+        },
+        {
+          "from": "daso_rew",
+          "to": "sib_adv",
+          "kind": "data"
+        },
+        {
+          "from": "sib_adv",
+          "to": "rl_loss",
+          "kind": "data"
+        }
+      ],
+      "detail": "rl_stage"
     },
     "trie_proc": {
       "label": "Trie Mask",
       "params": "valid SID",
       "family": "structure",
       "shape": "rect",
-      "source": { "file": "hieronerec/training/hierarchical_rl.py", "line": 25 }
+      "source": {
+        "file": "hieronerec/training/hierarchical_rl.py",
+        "line": 25
+      },
+      "detail": "rl_stage"
     },
     "rollout": {
       "label": "Rollout 9+7",
       "params": "Guided + Raw",
       "family": "attention",
       "shape": "rect",
-      "source": { "file": "hieronerec/training/hierarchical_rl.py", "line": 401 }
+      "source": {
+        "file": "hieronerec/training/hierarchical_rl.py",
+        "line": 401
+      },
+      "detail": "rl_stage"
     },
     "daso_rew": {
       "label": "DASO Reward",
       "params": "prefix depth",
       "family": "conv",
       "shape": "rect",
-      "source": { "file": "hieronerec/training/hierarchical_rl.py", "line": 185 }
+      "source": {
+        "file": "hieronerec/training/hierarchical_rl.py",
+        "line": 185
+      },
+      "detail": "rl_stage"
     },
     "sib_adv": {
       "label": "Sibling Credit",
       "params": "mix=0.5",
       "family": "conv",
       "shape": "rect",
-      "source": { "file": "hieronerec/training/hierarchical_rl.py", "line": 677 }
+      "source": {
+        "file": "hieronerec/training/hierarchical_rl.py",
+        "line": 677
+      },
+      "detail": "rl_stage"
     },
     "rl_loss": {
       "label": "GRPO + KL",
       "params": "NLL 0.1 · KL 1e-3",
       "family": "output",
       "shape": "rect",
-      "source": { "file": "hieronerec/training/hierarchical_rl.py", "line": 601 }
+      "source": {
+        "file": "hieronerec/training/hierarchical_rl.py",
+        "line": 601
+      },
+      "detail": "rl_stage"
     },
     "infer_beam": {
       "label": "Beam-50",
       "params": "Trie",
       "family": "output",
       "shape": "trapezoid-down",
-      "source": { "file": "hieronerec/evaluate.py", "line": 185 }
+      "source": {
+        "file": "hieronerec/evaluate.py",
+        "line": 185
+      }
     }
   },
   "code": [
-    { "text": "class ResidualQuantizer(nn.Module):", "nodeIds": ["indexing", "rq_quant"], "jump": { "file": "hieronerec/rq/model.py", "line": 179 } },
-    { "text": "    def forward(self, item_emb):", "nodeIds": ["indexing", "qwen_emb"] },
-    { "text": "        # item_emb: (N, D) from Qwen3-Embedding-4B (title + desc)", "nodeIds": ["qwen_emb"] },
-    { "text": "        residual, codes = item_emb, []", "nodeIds": ["rq_quant"] },
-    { "text": "        for layer in self.layers:                         # L1 -> L2 -> L3", "nodeIds": ["rq_quant"] },
-    { "text": "            q, idx = layer(residual)", "nodeIds": ["rq_quant"] },
-    { "text": "            residual = residual - q", "nodeIds": ["rq_quant"] },
-    { "text": "            codes.append(idx)", "nodeIds": ["rq_quant"] },
-    { "text": "        return tie_break_sid(codes)                       # <a_i><b_j><c_k>", "nodeIds": ["tie_break"], "jump": { "file": "hieronerec/data/index.py", "line": 125 } },
-    { "text": "", "nodeIds": [] },
-    { "text": "class SidTierSwiGLU(nn.Module):", "nodeIds": ["sid_tier"], "jump": { "file": "hieronerec/training/model.py", "line": 203 } },
-    { "text": "    def forward(self, tier_values):", "nodeIds": ["sid_tier"] },
-    { "text": "        v = self.input_norm(tier_values)                  # (B, D_tier)", "nodeIds": ["tier_ln"] },
-    { "text": "        h = F.silu(self.gate_proj(v)) * self.up_proj(v)", "nodeIds": ["tier_gate", "tier_up", "tier_mul"] },
-    { "text": "        return self.down_proj(self.dropout(h))            # (B, 1536)", "nodeIds": ["tier_down"] },
-    { "text": "", "nodeIds": [] },
-    { "text": "class SidTierQwen2ForCausalLM(Qwen2ForCausalLM):", "nodeIds": ["qwen_lm"], "jump": { "file": "hieronerec/training/model.py", "line": 221 } },
-    { "text": "    def forward(self, input_ids, tier_features, tier_mask):", "nodeIds": ["qwen_lm"] },
-    { "text": "        # Interleave gap + skip + SID + feedback (up to 50 events)", "nodeIds": ["prompt_interleave", "ctx_tok"], "jump": { "file": "hieronerec/training/model.py", "line": 159 } },
-    { "text": "        embeds = self.get_input_embeddings()(input_ids)   # (B, S, 1536)", "nodeIds": ["tok_emb"] },
-    { "text": "        tier_emb = self.sid_tier_projector(tier_features) # (B, 1536)", "nodeIds": ["sid_tier"] },
-    { "text": "        embeds[active_rows, placeholder_pos] = tier_emb   # <SID_TIER>", "nodeIds": ["tier_inject"], "jump": { "file": "hieronerec/training/model.py", "line": 241 } },
-    { "text": "        # 28x Qwen2 Decoder Blocks (RMS -> GQA+RoPE -> RMS -> SwiGLU)", "nodeIds": ["q_rms1", "q_gqa", "q_add1", "q_rms2", "q_mlp", "q_add2"] },
-    { "text": "        logits = super().forward(inputs_embeds=embeds).logits  # (B, S, V)", "nodeIds": ["q_head"] },
-    { "text": "        return logits", "nodeIds": ["qwen_lm"] },
-    { "text": "", "nodeIds": [] },
-    { "text": "def train_sft_step(model, batch):", "nodeIds": ["stage_sft"], "jump": { "file": "hieronerec/training/hierarchical_sft.py", "line": 320 } },
-    { "text": "    # Next-SID + Fusion + Item-Alignment (ratio=0.1009, 400K windows)", "nodeIds": ["sft_tasks"] },
-    { "text": "    loss = causal_lm_loss(logits, labels)                 # +78.05% HR@10", "nodeIds": ["sft_ce"] },
-    { "text": "    return loss", "nodeIds": ["stage_sft"] },
-    { "text": "", "nodeIds": [] },
-    { "text": "def full_daso_rl_step(model, ref_model, records, trie):", "nodeIds": ["stage_rl"], "jump": { "file": "hieronerec/training/hierarchical_rl.py", "line": 401 } },
-    { "text": "    proc = TrieLogitsProcessor(trie)                      # valid SID tree", "nodeIds": ["trie_proc"], "jump": { "file": "hieronerec/training/hierarchical_rl.py", "line": 25 } },
-    { "text": "    guided = generate_guided(model, records, beams=9, proc=proc)", "nodeIds": ["rollout"] },
-    { "text": "    raw = generate_raw(model, records, beams=7, proc=proc) # total 16", "nodeIds": ["rollout"] },
-    { "text": "    rewards = daso_rewards(guided + raw, target_sids)     # prefix + rank", "nodeIds": ["daso_rew"], "jump": { "file": "hieronerec/training/hierarchical_rl.py", "line": 185 } },
-    { "text": "    adv = sibling_token_advantages(rewards, mix=0.5)      # (G, 16, 3)", "nodeIds": ["sib_adv"], "jump": { "file": "hieronerec/training/hierarchical_rl.py", "line": 677 } },
-    { "text": "    loss = constrained_policy_terms(model, ref_model, adv, beta=0.001, nll=0.1)", "nodeIds": ["rl_loss"], "jump": { "file": "hieronerec/training/hierarchical_rl.py", "line": 601 } },
-    { "text": "    return loss                                           # +2.40% HR@10", "nodeIds": ["stage_rl"] },
-    { "text": "", "nodeIds": [] },
-    { "text": "def evaluate_beam50(model, trie, catalog):", "nodeIds": ["infer_beam"], "jump": { "file": "hieronerec/evaluate.py", "line": 185 } },
-    { "text": "    beams = model.generate(beams=50, logits_processor=trie)", "nodeIds": ["infer_beam"] },
-    { "text": "    return collision_corrected_hr_ndcg(beams, catalog)", "nodeIds": ["infer_beam"] }
-  ]
+    {
+      "text": "class ResidualQuantizer(nn.Module):",
+      "nodeIds": [
+        "indexing",
+        "rq_quant"
+      ],
+      "jump": {
+        "file": "hieronerec/rq/model.py",
+        "line": 179
+      }
+    },
+    {
+      "text": "    def forward(self, item_emb):",
+      "nodeIds": [
+        "indexing",
+        "qwen_emb"
+      ]
+    },
+    {
+      "text": "        # item_emb: (N, D) from Qwen3-Embedding-4B (title + desc)",
+      "nodeIds": [
+        "qwen_emb"
+      ]
+    },
+    {
+      "text": "        residual, codes = item_emb, []",
+      "nodeIds": [
+        "rq_quant"
+      ]
+    },
+    {
+      "text": "        for layer in self.layers:                         # L1 -> L2 -> L3",
+      "nodeIds": [
+        "rq_quant"
+      ]
+    },
+    {
+      "text": "            q, idx = layer(residual)",
+      "nodeIds": [
+        "rq_quant"
+      ]
+    },
+    {
+      "text": "            residual = residual - q",
+      "nodeIds": [
+        "rq_quant"
+      ]
+    },
+    {
+      "text": "            codes.append(idx)",
+      "nodeIds": [
+        "rq_quant"
+      ]
+    },
+    {
+      "text": "        return tie_break_sid(codes)                       # <a_i><b_j><c_k>",
+      "nodeIds": [
+        "tie_break"
+      ],
+      "jump": {
+        "file": "hieronerec/data/index.py",
+        "line": 125
+      }
+    },
+    {
+      "text": "",
+      "nodeIds": []
+    },
+    {
+      "text": "class SidTierSwiGLU(nn.Module):",
+      "nodeIds": [
+        "sid_tier"
+      ],
+      "jump": {
+        "file": "hieronerec/training/model.py",
+        "line": 203
+      }
+    },
+    {
+      "text": "    def forward(self, tier_values):",
+      "nodeIds": [
+        "sid_tier"
+      ]
+    },
+    {
+      "text": "        v = self.input_norm(tier_values)                  # (B, D_tier)",
+      "nodeIds": [
+        "tier_ln"
+      ]
+    },
+    {
+      "text": "        h = F.silu(self.gate_proj(v)) * self.up_proj(v)",
+      "nodeIds": [
+        "tier_gate",
+        "tier_up",
+        "tier_mul"
+      ]
+    },
+    {
+      "text": "        return self.down_proj(self.dropout(h))            # (B, 1536)",
+      "nodeIds": [
+        "tier_down"
+      ]
+    },
+    {
+      "text": "",
+      "nodeIds": []
+    },
+    {
+      "text": "class SidTierQwen2ForCausalLM(Qwen2ForCausalLM):",
+      "nodeIds": [
+        "qwen_lm"
+      ],
+      "jump": {
+        "file": "hieronerec/training/model.py",
+        "line": 221
+      }
+    },
+    {
+      "text": "    def forward(self, input_ids, tier_features, tier_mask):",
+      "nodeIds": [
+        "qwen_lm"
+      ]
+    },
+    {
+      "text": "        # Interleave gap + skip + SID + feedback (up to 50 events)",
+      "nodeIds": [
+        "prompt_interleave",
+        "ctx_tok"
+      ],
+      "jump": {
+        "file": "hieronerec/training/model.py",
+        "line": 159
+      }
+    },
+    {
+      "text": "        embeds = self.get_input_embeddings()(input_ids)   # (B, S, 1536)",
+      "nodeIds": [
+        "tok_emb"
+      ]
+    },
+    {
+      "text": "        tier_emb = self.sid_tier_projector(tier_features) # (B, 1536)",
+      "nodeIds": [
+        "sid_tier"
+      ]
+    },
+    {
+      "text": "        embeds[active_rows, placeholder_pos] = tier_emb   # <SID_TIER>",
+      "nodeIds": [
+        "tier_inject"
+      ],
+      "jump": {
+        "file": "hieronerec/training/model.py",
+        "line": 241
+      }
+    },
+    {
+      "text": "        # 28x Qwen2 Decoder Blocks (RMS -> GQA+RoPE -> RMS -> SwiGLU)",
+      "nodeIds": [
+        "q_rms1",
+        "q_gqa",
+        "q_add1",
+        "q_rms2",
+        "q_mlp",
+        "q_add2"
+      ]
+    },
+    {
+      "text": "        logits = super().forward(inputs_embeds=embeds).logits  # (B, S, V)",
+      "nodeIds": [
+        "q_head"
+      ]
+    },
+    {
+      "text": "        return logits",
+      "nodeIds": [
+        "qwen_lm"
+      ]
+    },
+    {
+      "text": "",
+      "nodeIds": []
+    },
+    {
+      "text": "def train_sft_step(model, batch):",
+      "nodeIds": [
+        "stage_sft"
+      ],
+      "jump": {
+        "file": "hieronerec/training/hierarchical_sft.py",
+        "line": 320
+      }
+    },
+    {
+      "text": "    # Next-SID + Fusion + Item-Alignment (ratio=0.1009, 400K windows)",
+      "nodeIds": [
+        "sft_tasks"
+      ]
+    },
+    {
+      "text": "    loss = causal_lm_loss(logits, labels)                 # +78.05% HR@10",
+      "nodeIds": [
+        "sft_ce"
+      ]
+    },
+    {
+      "text": "    return loss",
+      "nodeIds": [
+        "stage_sft"
+      ]
+    },
+    {
+      "text": "",
+      "nodeIds": []
+    },
+    {
+      "text": "def full_daso_rl_step(model, ref_model, records, trie):",
+      "nodeIds": [
+        "stage_rl"
+      ],
+      "jump": {
+        "file": "hieronerec/training/hierarchical_rl.py",
+        "line": 401
+      }
+    },
+    {
+      "text": "    proc = TrieLogitsProcessor(trie)                      # valid SID tree",
+      "nodeIds": [
+        "trie_proc"
+      ],
+      "jump": {
+        "file": "hieronerec/training/hierarchical_rl.py",
+        "line": 25
+      }
+    },
+    {
+      "text": "    guided = generate_guided(model, records, beams=9, proc=proc)",
+      "nodeIds": [
+        "rollout"
+      ]
+    },
+    {
+      "text": "    raw = generate_raw(model, records, beams=7, proc=proc) # total 16",
+      "nodeIds": [
+        "rollout"
+      ]
+    },
+    {
+      "text": "    rewards = daso_rewards(guided + raw, target_sids)     # prefix + rank",
+      "nodeIds": [
+        "daso_rew"
+      ],
+      "jump": {
+        "file": "hieronerec/training/hierarchical_rl.py",
+        "line": 185
+      }
+    },
+    {
+      "text": "    adv = sibling_token_advantages(rewards, mix=0.5)      # (G, 16, 3)",
+      "nodeIds": [
+        "sib_adv"
+      ],
+      "jump": {
+        "file": "hieronerec/training/hierarchical_rl.py",
+        "line": 677
+      }
+    },
+    {
+      "text": "    loss = constrained_policy_terms(model, ref_model, adv, beta=0.001, nll=0.1)",
+      "nodeIds": [
+        "rl_loss"
+      ],
+      "jump": {
+        "file": "hieronerec/training/hierarchical_rl.py",
+        "line": 601
+      }
+    },
+    {
+      "text": "    return loss                                           # +2.40% HR@10",
+      "nodeIds": [
+        "stage_rl"
+      ]
+    },
+    {
+      "text": "",
+      "nodeIds": []
+    },
+    {
+      "text": "def evaluate_beam50(model, trie, catalog):",
+      "nodeIds": [
+        "infer_beam"
+      ],
+      "jump": {
+        "file": "hieronerec/evaluate.py",
+        "line": 185
+      }
+    },
+    {
+      "text": "    beams = model.generate(beams=50, logits_processor=trie)",
+      "nodeIds": [
+        "infer_beam"
+      ]
+    },
+    {
+      "text": "    return collision_corrected_hr_ndcg(beams, catalog)",
+      "nodeIds": [
+        "infer_beam"
+      ]
+    }
+  ],
+  "snippets": {
+    "rq_kmeans_plus": {
+      "title": "RQ-Kmeans+ Indexing & Collision Tie-Break",
+      "file": "hieronerec/data/index.py",
+      "line": 240,
+      "startLine": 125,
+      "lines": [
+        {
+          "text": "# 1. Encode item title + desc with Qwen3-Embedding-4B",
+          "line": 25,
+          "nodeIds": [
+            "qwen_emb"
+          ],
+          "jump": {
+            "file": "hieronerec/data/index.py",
+            "line": 25
+          }
+        },
+        {
+          "text": "# 2. 3-level Residual KMeans+ codebook quantization (L1 · L2 · L3)",
+          "line": 179,
+          "nodeIds": [
+            "rq_quant"
+          ],
+          "jump": {
+            "file": "hieronerec/rq/model.py",
+            "line": 179
+          }
+        },
+        {
+          "text": "def collision_groups(values: np.ndarray) -> list[list[int]]:",
+          "line": 125,
+          "nodeIds": [
+            "tie_break"
+          ]
+        },
+        {
+          "text": "    groups: dict[str, list[int]] = {}",
+          "line": 126,
+          "nodeIds": [
+            "tie_break"
+          ]
+        },
+        {
+          "text": "    for index, value in enumerate(values.tolist()):",
+          "line": 127,
+          "nodeIds": [
+            "tie_break"
+          ]
+        },
+        {
+          "text": "        groups.setdefault(value, []).append(index)",
+          "line": 128,
+          "nodeIds": [
+            "tie_break"
+          ]
+        },
+        {
+          "text": "    return [items for items in groups.values() if len(items) > 1]  # append ordinal <d_r>",
+          "line": 129,
+          "nodeIds": [
+            "tie_break"
+          ]
+        }
+      ]
+    },
+    "context_interleave": {
+      "title": "interleave_gap_feedback_tokens",
+      "file": "hieronerec/training/model.py",
+      "line": 159,
+      "startLine": 185,
+      "lines": [
+        {
+          "text": "gaps = np.asarray(gap_token_ids[gap_sidecar_row, :gap_length], dtype=np.int64)",
+          "line": 185,
+          "nodeIds": [
+            "ctx_tok"
+          ]
+        },
+        {
+          "text": "feedback = np.asarray(feedback_token_ids[feedback_sidecar_row, :feedback_length], dtype=np.int64)",
+          "line": 186,
+          "nodeIds": [
+            "ctx_tok"
+          ]
+        },
+        {
+          "text": "skips = np.asarray(skip_token_ids[feedback_sidecar_row, :feedback_length], dtype=np.int64)",
+          "line": 189,
+          "nodeIds": [
+            "ctx_tok"
+          ]
+        },
+        {
+          "text": "rendered = ', '.join(f'{gap_tokens[g]}{skip_tokens[s]}{sid}{feedback_tokens[fb]}' for g, s, sid, fb in zip(...))",
+          "line": 192,
+          "nodeIds": [
+            "ctx_tok"
+          ]
+        },
+        {
+          "text": "inputs_embeds = self.get_input_embeddings()(input_ids).clone()  # -> (B, L, 1536)",
+          "line": 247,
+          "nodeIds": [
+            "tok_emb"
+          ]
+        }
+      ]
+    },
+    "sid_tier_swiglu": {
+      "title": "SidTierSwiGLU.forward",
+      "file": "hieronerec/training/model.py",
+      "line": 203,
+      "startLine": 203,
+      "lines": [
+        {
+          "text": "class SidTierSwiGLU(nn.Module):",
+          "line": 203,
+          "nodeIds": [
+            "sid_tier"
+          ]
+        },
+        {
+          "text": "    def forward(self, values: torch.Tensor) -> torch.Tensor:",
+          "line": 215,
+          "nodeIds": [
+            "sid_tier"
+          ]
+        },
+        {
+          "text": "        values = self.input_norm(values)               # LayerNorm(1536)",
+          "line": 216,
+          "nodeIds": [
+            "tier_ln"
+          ]
+        },
+        {
+          "text": "        gate = self.activation(self.gate_proj(values)) # SiLU(W_g * x)",
+          "line": 217,
+          "nodeIds": [
+            "tier_gate"
+          ]
+        },
+        {
+          "text": "        up = self.up_proj(values)                      # W_u * x",
+          "line": 217,
+          "nodeIds": [
+            "tier_up"
+          ]
+        },
+        {
+          "text": "        hidden = gate * up                             # Element-wise multiply",
+          "line": 217,
+          "nodeIds": [
+            "tier_mul"
+          ]
+        },
+        {
+          "text": "        return self.down_proj(self.dropout(hidden))    # -> 1536 placeholder slot",
+          "line": 218,
+          "nodeIds": [
+            "tier_down"
+          ]
+        }
+      ]
+    },
+    "qwen_causal_lm": {
+      "title": "SidTierQwen2ForCausalLM.forward",
+      "file": "hieronerec/training/model.py",
+      "line": 279,
+      "startLine": 241,
+      "lines": [
+        {
+          "text": "projected = self.sid_tier_projector(tier_features.to(dtype=projector_dtype)).to(dtype=inputs_embeds.dtype)",
+          "line": 259,
+          "nodeIds": [
+            "qwen_lm"
+          ]
+        },
+        {
+          "text": "active_rows = torch.nonzero(active, as_tuple=False).flatten()",
+          "line": 274,
+          "nodeIds": [
+            "qwen_lm"
+          ]
+        },
+        {
+          "text": "active_positions = torch.argmax(placeholder[active].to(torch.int64), dim=1)",
+          "line": 275,
+          "nodeIds": [
+            "qwen_lm"
+          ]
+        },
+        {
+          "text": "inputs_embeds[active_rows, active_positions] = projected[active_rows]",
+          "line": 276,
+          "nodeIds": [
+            "qwen_lm"
+          ]
+        },
+        {
+          "text": "# 28x Qwen2DecoderLayer: RMSNorm -> GQA+RoPE -> Res -> RMSNorm -> SwiGLU(1536->8960) -> Res",
+          "line": 312,
+          "nodeIds": [
+            "q_rms1",
+            "q_gqa",
+            "q_add1",
+            "q_rms2",
+            "q_mlp",
+            "q_add2"
+          ]
+        },
+        {
+          "text": "return super().forward(input_ids=None, inputs_embeds=inputs_embeds, ...)  # lm_head 1536 -> V",
+          "line": 312,
+          "nodeIds": [
+            "q_head"
+          ]
+        }
+      ]
+    },
+    "sft_stage": {
+      "title": "Hierarchical SFT Multi-Task Recipe",
+      "file": "hieronerec/training/hierarchical_sft.py",
+      "line": 320,
+      "startLine": 319,
+      "lines": [
+        {
+          "text": "# Multi-Task mix: Seq2SID + 10.1% SID-Text Alignment + Title2SID",
+          "line": 22,
+          "nodeIds": [
+            "sft_tasks"
+          ],
+          "jump": {
+            "file": "hieronerec/config/hieronerec_sft.yaml",
+            "line": 22
+          }
+        },
+        {
+          "text": "model = SidTierQwen2ForCausalLM.from_pretrained(base_model, config=config, torch_dtype=torch.bfloat16)",
+          "line": 328,
+          "nodeIds": [
+            "sft_ce"
+          ]
+        },
+        {
+          "text": "model.resize_token_embeddings(len(tokenizer))",
+          "line": 331,
+          "nodeIds": [
+            "sft_ce"
+          ]
+        },
+        {
+          "text": "# Masked target-token CE loss -> ItemHR@10: 0.0571 -> 0.1017 (+78.05%)",
+          "line": 332,
+          "nodeIds": [
+            "sft_ce"
+          ]
+        }
+      ]
+    },
+    "rl_stage": {
+      "title": "Full-DASO + Sibling Relative Credit GRPO",
+      "file": "hieronerec/training/hierarchical_rl.py",
+      "line": 401,
+      "startLine": 601,
+      "lines": [
+        {
+          "text": "# Beam-50 Trie prefix mask restricts tokens to valid SID tree children",
+          "line": 25,
+          "nodeIds": [
+            "trie_proc"
+          ],
+          "jump": {
+            "file": "hieronerec/training/hierarchical_rl.py",
+            "line": 25
+          }
+        },
+        {
+          "text": "# Mixed Rollout: 9 Guided (teacher-forced prefix) + 7 Raw completions per prompt",
+          "line": 401,
+          "nodeIds": [
+            "rollout"
+          ],
+          "jump": {
+            "file": "hieronerec/training/hierarchical_rl.py",
+            "line": 401
+          }
+        },
+        {
+          "text": "value = float(exact[i]) + (exact_prefix_depth(sid, target_sid) / semantic_depth)",
+          "line": 218,
+          "nodeIds": [
+            "daso_rew"
+          ],
+          "jump": {
+            "file": "hieronerec/training/hierarchical_rl.py",
+            "line": 213
+          }
+        },
+        {
+          "text": "value -= rank_weight / (normalizer * math.log2(rank + 2.0))  # ranking penalty",
+          "line": 221,
+          "nodeIds": [
+            "daso_rew"
+          ],
+          "jump": {
+            "file": "hieronerec/training/hierarchical_rl.py",
+            "line": 221
+          }
+        },
+        {
+          "text": "node_scores = {tok: rewards[g_idx, child_idx].mean() for tok, child_idx in children.items()}",
+          "line": 704,
+          "nodeIds": [
+            "sib_adv"
+          ],
+          "jump": {
+            "file": "hieronerec/training/hierarchical_rl.py",
+            "line": 704
+          }
+        },
+        {
+          "text": "normalized[tok] = (score - values.mean()) / scale.clamp_min(1e-6)  # Sibling Credit mix=0.5",
+          "line": 714,
+          "nodeIds": [
+            "sib_adv"
+          ],
+          "jump": {
+            "file": "hieronerec/training/hierarchical_rl.py",
+            "line": 714
+          }
+        },
+        {
+          "text": "exact_kl = (policy_probs * (policy_log_probs - reference_log_probs)).sum(dim=-1).clamp_min(0.0)",
+          "line": 656,
+          "nodeIds": [
+            "rl_loss"
+          ]
+        }
+      ]
+    }
+  }
 }
