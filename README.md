@@ -6,7 +6,14 @@ for short-video recommendation, built on [MiniOneRec](https://github.com/AkaliKo
 ## Method
 
 <p align="center">
-  <img src="assets/architecture.svg" alt="HierOneRec Two-Stage Generative Recommendation Architecture" width="100%">
+  <a href="https://byerscipt.github.io/hieronerec/">
+    <img src="assets/architecture.svg" alt="HierOneRec Two-Stage Generative Recommendation Architecture" width="440">
+  </a>
+  <br>
+  <sub>
+    <a href="https://byerscipt.github.io/hieronerec/"><strong>Open Interactive Diagram &amp; PyTorch Code Sync ↗</strong></a>
+    · Click blocks to expand and jump to source lines
+  </sub>
 </p>
 
 - **Item indexing.** RQ-Kmeans+ produces hierarchical semantic IDs, using ordinal
