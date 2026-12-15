@@ -66,7 +66,6 @@ Relative changes against matched SFT controls:
 | Baseline SFT+RL vs Baseline SFT | −1.16% | −0.19% |
 | HierOneRec SFT+RL vs HierOneRec SFT | +2.40% | +2.48% |
 
-> **Checkpoint selection protocol:** Following the upstream MiniOneRec RL recipe, Baseline SFT+RL disables intermediate checkpointing (`save_strategy: "no"`) and evaluates the end-of-training checkpoint. HierOneRec SFT+RL runs periodic Beam-50 validation (6 times per epoch) and selects the best validation checkpoint subject to HR regression guards.
 
 ### Ablation
 
